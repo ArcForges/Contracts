@@ -26,7 +26,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v5.0.0
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
         with:
           fail-on-severity: high
           comment-summary-in-pr: never
@@ -133,7 +133,7 @@ jobs:
         run: |
           python eng/native_toolchain.py install --destination "$RUNNER_TEMP/contracts-native-tools"
           echo "ARCFORGES_TOOLCHAIN_ROOT=$RUNNER_TEMP/contracts-native-tools" >> "$GITHUB_ENV"
-      - uses: github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           languages: ${{ matrix.language }}
           build-mode: ${{ matrix.build-mode }}
@@ -148,7 +148,7 @@ jobs:
           python eng/check_toolchain.py --tools go
           python eng/native_toolchain.py run -- go -C go build ./...
           python eng/native_toolchain.py run -- go -C go test -count=1 -run '^$' ./...
-      - uses: github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           # Called from ci.yml, the default category would be ci.yml's; keep security.yml's so PR and scheduled
           # analyses are compared against each other (code scanning's new-alert comparison).
